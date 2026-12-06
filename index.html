@@ -1846,8 +1846,9 @@ function placeCard(p){
   const medb = (p.badges || []).length
     ? `<div class="medb">${p.badges.map(b => `<span class="mb ${b.k}">${b.t}${b.s ? `<i>${b.s}</i>` : ''}</span>`).join('')}</div>`
     : '';
-  const specs = (p.specs || []).length
-    ? `<p class="specs"><b>진료과목</b><span>${p.specs.join(' · ')}</span></p>`
+  const specLab = p.cat === 'clinic' ? '진료과목' : (p.cat === 'pharm' ? '취급 품목' : (p.cat === 'fit' ? '종목' : ''));
+  const specs = (specLab && (p.specs || []).length)
+    ? `<p class="specs"><b>${specLab}</b><span>${p.specs.join(' · ')}</span></p>`
     : '';
   const feats = (p.features || []).length
     ? `<p class="specs"><b>시설</b><span>${p.features.join(' · ')}</span></p>` : '';
@@ -2891,6 +2892,7 @@ function addFavChips(){
   const ocOf = {
     clinic: () => ALL.filter(o => (o.cat === 'clinic' || o.cat === 'pharm') && isOpenNow(o) === true).length,
     mart:   () => ALL.filter(o => String(o.g || '').indexOf('mart_') === 0 && isOpenNow(o) === true).length,
+    park:   () => ALL.filter(o => String(o.g || '').indexOf('park_') === 0 && isOpenNow(o) === true).length,
     kids:   () => KIDS.filter(o => isOpenNow(o) === true).length
   }[state.tier];
   if (ocOf){
@@ -3284,7 +3286,7 @@ function nsShell(){
     + '<div class="nstop-find">'
     + '<div class="nstop-search" id="nstopSearch">'
     + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg>'
-    + '<input id="nstopQ" type="search" inputmode="search" autocomplete="off" placeholder="정류장 이름으로 찾기 (예: 터미널, 시청)" aria-label="정류장 이름 검색" aria-expanded="false" aria-controls="nstopSr">'
+    + '<input id="nstopQ" type="search" inputmode="search" autocomplete="off" placeholder="정류장 이름으로 찾기 (예: 세종터미널, 조치원역)" aria-label="정류장 이름 검색" aria-expanded="false" aria-controls="nstopSr">'
     + '<button class="nstop-qc" type="button" id="nstopQc" aria-label="검색어 지우기">×</button>'
     + '<ul class="nstop-sr" id="nstopSr" role="listbox" aria-label="정류장 검색 결과"></ul>'
     + '</div>'
