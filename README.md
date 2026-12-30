@@ -3,8 +3,8 @@
 세종특별자치시 생활 정보를 한 장에 정리한 정적 사이트입니다.
 템플릿은 `seosan-info/seosancity` 최신 `main`(2026-12-06, `81e370e`)을 그대로 쓰고, 지역명·데이터·버스/터미널/철도만 세종 기준으로 바꿨습니다.
 
-- 사이트: https://seosan-info.github.io/sejong/
-- 상단 통합 허브: https://seosan-info.github.io/ (🏠 충남 통합생활정보)
+- 사이트: https://today-local.com/sejong/
+- 상단 통합 허브: https://today-local.com/ (🏠 충남 통합생활정보)
 
 ## 탭 9개 (맛집·전체 탭 없음)
 병의원·약국 / 마트·편의 / 운동·체육 / 놀이터·키즈 / 나들이 / 축제·공연 / 내주변할인 / 버스노선표 / 즐겨찾기
